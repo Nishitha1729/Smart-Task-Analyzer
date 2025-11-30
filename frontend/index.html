@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <h1>🎯 Smart Task Analyzer</h1>
+        <p class="subtitle">
+          Intelligently prioritize your tasks based on urgency, importance, and
+          effort
+        </p>
+      </header>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Left Panel - Input Section -->
+        <div class="left-panel">
+          <div class="card">
+            <h2>📝 Add Tasks</h2>
+
+            <!-- Strategy Selector -->
+            <div class="form-group">
+              <label for="strategy">Sorting Strategy:</label>
+              <select id="strategy" class="form-control">
+                <option value="smart_balance">
+                  Smart Balance (Recommended)
+                </option>
+                <option value="fastest_wins">Fastest Wins</option>
+                <option value="high_impact">High Impact</option>
+                <option value="deadline_driven">Deadline Driven</option>
+              </select>
+              <small class="help-text" id="strategy-description">
+                Balances all factors intelligently
+              </small>
+            </div>
+
+            <!-- Task Form -->
+            <form id="task-form">
+              <div class="form-group">
+                <label for="task-title">Task Title:</label>
+                <input
+                  type="text"
+                  id="task-title"
+                  class="form-control"
+                  placeholder="e.g., Fix login bug"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="task-date">Due Date:</label>
+                  <input
+                    type="date"
+                    id="task-date"
+                    class="form-control"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="task-hours">Hours:</label>
+                  <input
+                    type="number"
+                    id="task-hours"
+                    class="form-control"
+                    min="1"
+                    value="3"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="task-importance">Importance (1-10):</label>
+                <input
+                  type="range"
+                  id="task-importance"
+                  class="form-range"
+                  min="1"
+                  max="10"
+                  value="5"
+                />
+                <span class="range-value" id="importance-value">5</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Add Task</button>
+            </form>
+
+            <!-- Task List -->
+            <div class="task-list" id="task-list">
+              <h3>Tasks to Analyze (<span id="task-count">0</span>)</h3>
+              <div id="task-items"></div>
+            </div>
+
+            <!-- JSON Input Option -->
+            <div class="json-input-section">
+              <h3>Or Paste JSON:</h3>
+              <textarea
+                id="json-input"
+                class="form-control"
+                rows="6"
+                placeholder='[
+  {
+    "id": 1,
+    "title": "Fix login bug",
+    "due_date": "2025-11-30",
+    "estimated_hours": 3,
+    "importance": 8,
+    "dependencies": []
+  }
+]'
+              ></textarea>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="loadFromJSON()"
+              >
+                Load from JSON
+              </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+              <button
+                type="button"
+                class="btn btn-success btn-large"
+                onclick="analyzeTasks()"
+              >
+                🚀 Analyze Tasks
+              </button>
+              <button
+                type="button"
+                class="btn btn-info"
+                onclick="getSuggestions()"
+              >
+                💡 Get Top 3 Suggestions
+              </button>
+              <button type="button" class="btn btn-danger" onclick="clearAll()">
+                🗑️ Clear All
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel - Results Section -->
+        <div class="right-panel">
+          <div class="card">
+            <h2>📊 Analysis Results</h2>
+
+            <div id="loading" class="loading hidden">
+              <div class="spinner"></div>
+              <p>Analyzing tasks...</p>
+            </div>
+
+            <div id="error-message" class="alert alert-error hidden"></div>
+
+            <div id="results" class="results hidden">
+              <div class="results-header">
+                <div class="results-info">
+                  <span id="results-count"></span>
+                  <span class="strategy-badge" id="results-strategy"></span>
+                </div>
+              </div>
+
+              <div
+                id="suggestions-summary"
+                class="suggestions-summary hidden"
+              ></div>
+
+              <div id="task-results"></div>
+            </div>
+
+            <div id="empty-state" class="empty-state">
+              <div class="empty-icon">📋</div>
+              <h3>No Results Yet</h3>
+              <p>
+                Add some tasks and click "Analyze Tasks" to see prioritized
+                results
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
